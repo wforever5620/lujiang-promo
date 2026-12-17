@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>潜川·庐江 | 中国合肥庐江人文山水交互宣传片</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ink: #0b1114;
+      --bg-paper: #f4f1ea;
+      --surface-stone: #eae5da;
+      --ink-primary: #141c1a;
+      --ink-muted: #4b5853;
+      --cinema-light: #f6f3ec;
+      --cinema-muted: rgba(240, 235, 225, 0.82);
+      --accent-cinnabar: #b83a28;
+      --accent-cinnabar-hover: #992d1d;
+      --hairline-paper: rgba(20, 28, 26, 0.14);
+      --hairline-cinema: rgba(246, 243, 236, 0.2);
+
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+      /* Strict 3-size body scale below hero */
+      --text-heading: clamp(1.65rem, 2.5vw, 2.25rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+    }
+
+    /* Single-line borderless header bleeding over y=0 hero */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem clamp(1.25rem, 4vw, 3.5rem);
+      color: var(--cinema-light);
+      transition:
+        background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--ink-primary);
+      border-bottom-color: var(--hairline-paper);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      white-space: nowrap;
+    }
+
+    .brand-seal-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background-color: var(--accent-cinnabar);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.9rem, 2.2vw, 2rem);
+    }
+
+    .nav-link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      opacity: 1;
+    }
+
+    .nav-sound-toggle {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: inherit;
+      background: transparent;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      padding: 0.38rem 0.9rem;
+      cursor: pointer;
+      transition:
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .nav-sound-toggle[aria-pressed="true"] {
+      background-color: var(--accent-cinnabar);
+      border-color: var(--accent-cinnabar);
+      color: #ffffff;
+    }
+
+    /* Full-Bleed Cinema Hero Stage (bleeds to y = 0) */
+    .cinema-hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-ink);
+      color: var(--cinema-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .cinema-plates-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .cinema-plate {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .cinema-plate.is-active {
+      opacity: 0.88;
+    }
+
+    .finale-ink-backdrop {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(184, 58, 40, 0.24), transparent 58%),
+        radial-gradient(circle at 65% 68%, rgba(235, 168, 78, 0.18), transparent 52%),
+        linear-gradient(180deg, #0b1114 0%, #171214 58%, #0d1215 100%);
+      transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-ink-backdrop.is-active {
+      opacity: 1;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #gl-stage {
+      z-index: 2;
+    }
+
+    #fx-stage {
+      z-index: 3;
+    }
+
+    /* Horizon contrast gradient restricted cleanly to lower third & top nav edge */
+    .cinema-horizon-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11, 17, 20, 0.56) 0%, rgba(11, 17, 20, 0) 22%, rgba(11, 17, 20, 0.16) 58%, rgba(11, 17, 20, 0.88) 100%);
+    }
+
+    /* Optional real performance benchmark panel */
+    .perf-hud {
+      position: absolute;
+      top: 4.75rem;
+      right: clamp(1.25rem, 4vw, 3.5rem);
+      z-index: 12;
+      background: rgba(11, 17, 20, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline-cinema);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: var(--text-sm);
+      color: var(--cinema-light);
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 0.35rem 1rem;
+    }
+
+    .perf-hud[hidden] {
+      display: none;
+    }
+
+    .perf-hud-key {
+      color: var(--cinema-muted);
+    }
+
+    /* Foreground Poetic Title & Director Console anchored along lower horizon */
+    .cinema-foreground {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 82rem;
+      margin: 0 auto;
+      padding: 6rem clamp(1.25rem, 4vw, 3.5rem) clamp(1.5rem, 3.5vh, 2.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .cinema-copy-stage {
+      max-width: 68rem;
+    }
+
+    .cinema-h1 {
+      margin: 0 0 0.75rem 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 4.1vw, 4.05rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--cinema-light);
+      word-break: keep-all;
+    }
+
+    .cinema-subtitle {
+      margin: 0;
+      font-size: var(--text-body);
+      line-height: 1.7;
+      color: var(--cinema-muted);
+      max-width: 44rem;
+    }
+
+    .guqin-interactive-note {
+      margin: 0.65rem 0 0 0;
+      font-size: var(--text-sm);
+      color: #f3c88b;
+    }
+
+    /* Cinema Director Control Bar */
+    .director-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline-cinema);
+    }
+
+    /* Connected segmented chapter filmstrip scrubber */
+    .chapter-segmented {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .chapter-seg-btn {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 0.45rem 0.25rem 0.6rem;
+      color: var(--cinema-muted);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .chapter-seg-btn:hover,
+    .chapter-seg-btn.is-current {
+      color: var(--cinema-light);
+    }
+
+    .chapter-seg-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(246, 243, 236, 0.22);
+    }
+
+    .chapter-seg-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #f0b975;
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .director-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .director-left,
+    .director-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: rgba(11, 17, 20, 0.52);
+      border: 1px solid rgba(246, 243, 236, 0.2);
+      border-radius: 0.6rem;
+      overflow: hidden;
+    }
+
+    .primary-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--cinema-light);
+      color: var(--bg-ink);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .primary-play-btn:hover {
+      background-color: #ffffff;
+    }
+
+    .time-readout {
+      font-size: var(--text-sm);
+      color: var(--cinema-muted);
+      padding-left: 0.25rem;
+    }
+
+    .console-toggle {
+      background: transparent;
+      color: var(--cinema-muted);
+      border: 0;
+      border-right: 1px solid rgba(246, 243, 236, 0.14);
+      border-radius: 0;
+      padding: 0.48rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition:
+        background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .console-toggle:last-child {
+      border-right: 0;
+    }
+
+    .console-toggle:hover {
+      background: rgba(246, 243, 236, 0.12);
+      color: var(--cinema-light);
+    }
+
+    .console-toggle[aria-pressed="true"],
+    .console-toggle.is-recording {
+      background: var(--accent-cinnabar);
+      color: #ffffff;
+    }
+
+    /* Below-the-fold deferred rendering optimization (Modern Web Guidance) */
+    .editorial-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 720px;
+      padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.25rem, 4vw, 3.5rem);
+      border-bottom: 1px solid var(--hairline-paper);
+    }
+
+    .editorial-section.is-tinted {
+      background-color: var(--surface-stone);
+    }
+
+    .section-inner {
+      max-width: 78rem;
+      margin: 0 auto;
+    }
+
+    .section-h2 {
+      margin: 0 0 1rem 0;
+      font-family: var(--font-serif);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .body-prose {
+      margin: 0;
+      font-size: var(--text-body);
+      line-height: 1.78;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    /* Stage A: Interactive Lujiang Topographic Atlas */
+    .atlas-grid {
+      margin-top: 2.75rem;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+
+    .atlas-map-frame {
+      background-color: var(--surface-stone);
+      border: 1px solid var(--hairline-paper);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .atlas-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node-btn {
+      cursor: pointer;
+    }
+
+    .map-node-dot {
+      fill: var(--ink-primary);
+      transition: fill 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .map-node-btn.is-selected .map-node-dot,
+    .map-node-btn:hover .map-node-dot {
+      fill: var(--accent-cinnabar);
+    }
+
+    .map-node-label {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      fill: var(--ink-primary);
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .map-pulse-ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: inkPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+    }
+
+    @keyframes inkPulse {
+      0% {
+        transform: scale(0.8);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    .atlas-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .sub-h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: var(--text-body);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .meta-line {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .primary-action-btn {
+      align-self: flex-start;
+      background-color: var(--ink-primary);
+      color: var(--bg-paper);
+      border: 0;
+      border-radius: 999px;
+      padding: 0.68rem 1.35rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .primary-action-btn:hover {
+      background-color: var(--accent-cinnabar);
+    }
+
+    /* Stage B: Interactive Baiyun Chunhao & Tangchi Spring Workbench */
+    .workbench-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Connected segmented radio switch (non-button mode selector) */
+    .segmented-switch {
+      display: inline-flex;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--hairline-paper);
+      border-radius: 999px;
+      padding: 0.25rem;
+    }
+
+    .segmented-option {
+      position: relative;
+    }
+
+    .segmented-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented-option span {
+      display: block;
+      padding: 0.48rem 1.1rem;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition:
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .segmented-option input:checked + span {
+      background-color: var(--ink-primary);
+      color: var(--bg-paper);
+    }
+
+    .segmented-option input:focus-visible + span {
+      outline: 2px solid var(--accent-cinnabar);
+      outline-offset: 2px;
+    }
+
+    .workbench-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+
+    .craft-canvas-stage {
+      width: 100%;
+      height: 21.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--hairline-paper);
+      display: block;
+      background-color: var(--bg-paper);
+    }
+
+    .workbench-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .workbench-controls[hidden] {
+      display: none;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .slider-label-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .craft-range {
+      width: 100%;
+      accent-color: var(--accent-cinnabar);
+      cursor: pointer;
+    }
+
+    /* Stage C: Editorial Heritage & Culinary Index (1px dividers, zero card cages) */
+    .heritage-list {
+      margin-top: 2.75rem;
+      border-top: 1px solid var(--hairline-paper);
+    }
+
+    .heritage-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr auto;
+      gap: 1.5rem 2.5rem;
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--hairline-paper);
+      align-items: center;
+    }
+
+    .heritage-visual-slot {
+      width: 11.5rem;
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .site-footer {
+      padding: 3.25rem clamp(1.25rem, 4vw, 3.5rem);
+      background-color: var(--bg-ink);
+      color: var(--cinema-muted);
+    }
+
+    .footer-inner {
+      max-width: 78rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: var(--text-sm);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      color: var(--cinema-light);
+      font-weight: 700;
+      font-size: var(--text-body);
+    }
+
+    /* Mobile & Tablet Responsive Refinements */
+    @media (max-width: 900px) {
+      .atlas-grid,
+      .workbench-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .heritage-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .heritage-visual-slot {
+        justify-self: start;
+        flex-direction: row;
+        width: auto;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-link {
+        display: none;
+      }
+
+      .chapter-segmented {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 0.75rem;
+        padding-bottom: 0.25rem;
+      }
+
+      .chapter-segmented::-webkit-scrollbar {
+        display: none;
+      }
+
+      .chapter-seg-btn {
+        flex: 0 0 auto;
+        min-width: 4.8rem;
+      }
+
+      .director-right {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 100%;
+      }
+
+      .director-right::-webkit-scrollbar {
+        display: none;
+      }
+
+      .console-toggle {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <a href="#cinema-hero" class="brand-wordmark">
+      <span class="brand-seal-dot" aria-hidden="true"></span>
+      <span>潜川·庐江</span>
+    </a>
+    <nav class="nav-row" aria-label="庐江人文导览">
+      <a href="#geography" class="nav-link">山水版图</a>
+      <a href="#craft" class="nav-link">茶泉双绝</a>
+      <a href="#heritage" class="nav-link">潜川风物</a>
+      <button id="nav-btn-sound" type="button" class="nav-sound-toggle" aria-pressed="false">开启琴音</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Above-the-fold Full-Bleed Living Cinema Promo Stage -->
+    <section id="cinema-hero" class="cinema-hero" aria-label="合肥庐江城市宣传片放映厅">
+      <div class="cinema-plates-wrap" aria-hidden="true">
+        <img
+          src="./assets/scene-1-chaohu.jpg"
+          alt="巢湖南岸与黄陂湖破晓芦荡"
+          class="cinema-plate is-active"
+          fetchpriority="high"
+          width="1920"
+          height="1080"
+        />
+        <img
+          src="./assets/scene-2-yefu.jpg"
+          alt="冶父山云海与悬崖古寺钟楼"
+          class="cinema-plate"
+          fetchpriority="low"
+          width="1920"
+          height="1080"
+        />
+        <img
+          src="./assets/scene-3-tangchi.jpg"
+          alt="汤池松林竹海间的天然温泉泡池"
+          class="cinema-plate"
+          fetchpriority="low"
+          width="1920"
+          height="1080"
+        />
+        <img
+          src="./assets/scene-4-tea.jpg"
+          alt="十里长冲层叠茶山与白墙黛瓦山居"
+          class="cinema-plate"
+          fetchpriority="low"
+          width="1920"
+          height="1080"
+        />
+        <div id="finale-ink-backdrop" class="finale-ink-backdrop"></div>
+      </div>
+
+      <canvas id="gl-stage" class="stage-canvas" aria-hidden="true"></canvas>
+      <canvas id="fx-stage" class="stage-canvas" aria-hidden="true"></canvas>
+      <div class="cinema-horizon-veil" aria-hidden="true"></div>
+
+      <!-- Optional Real-Time WebGL2 / SoA Particle Telemetry HUD -->
+      <aside id="perf-hud" class="perf-hud" hidden aria-live="polite">
+        <span class="perf-hud-key">实时帧率</span>
+        <strong id="perf-fps">60 FPS</strong>
+        <span class="perf-hud-key">单帧耗时</span>
+        <span id="perf-ms">1.20 ms</span>
+        <span class="perf-hud-key">渲染管线</span>
+        <span id="perf-backend">WebGL2 Shader</span>
+        <span class="perf-hud-key">物理规模</span>
+        <span id="perf-particles">1400 粒子</span>
+      </aside>
+
+      <div class="cinema-foreground">
+        <div class="cinema-copy-stage">
+          <h1 id="cinema-title" class="cinema-h1">八百里巢湖破晓，水天共一色</h1>
+          <p id="cinema-subtitle" class="cinema-subtitle">北枕巢湖浩渺烟波，白石天河汇入黄陂湖万顷芦荡，一叶扁舟划开皖中晨光。</p>
+          <p id="guqin-hint" class="guqin-interactive-note" hidden>移动鼠标轻拂画面下方七弦，可实时奏响五声古琴泛音</p>
+        </div>
+
+        <div class="director-bar">
+          <div class="chapter-segmented" role="tablist" aria-label="宣传片五幕章节">
+            <button type="button" role="tab" aria-selected="true" class="chapter-seg-btn is-current">
+              <span>潜川破晓</span>
+              <span class="chapter-seg-track"><span class="chapter-seg-fill"></span></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="chapter-seg-btn">
+              <span>剑火琴心</span>
+              <span class="chapter-seg-track"><span class="chapter-seg-fill"></span></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="chapter-seg-btn">
+              <span>汉汤氤氲</span>
+              <span class="chapter-seg-track"><span class="chapter-seg-fill"></span></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="chapter-seg-btn">
+              <span>翠岭春毫</span>
+              <span class="chapter-seg-track"><span class="chapter-seg-fill"></span></span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="chapter-seg-btn">
+              <span>烟火吾乡</span>
+              <span class="chapter-seg-track"><span class="chapter-seg-fill"></span></span>
+            </button>
+          </div>
+
+          <div class="director-controls-row">
+            <div class="director-left">
+              <button id="btn-play" type="button" class="primary-play-btn">
+                <svg id="icon-play-state" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <rect x="5" y="4" width="3.5" height="12" rx="1"></rect>
+                  <rect x="11.5" y="4" width="3.5" height="12" rx="1"></rect>
+                </svg>
+                <span id="label-play-state">暂停放映</span>
+              </button>
+              <span id="time-readout" class="time-readout">00:00 / 01:15</span>
+            </div>
+
+            <div class="director-right">
+              <button id="btn-sound" type="button" class="console-toggle" aria-pressed="false">古琴配乐</button>
+              <button id="btn-voice" type="button" class="console-toggle" aria-pressed="false">诗意旁白</button>
+              <button id="btn-record" type="button" class="console-toggle">导出短片</button>
+              <button id="btn-perf" type="button" class="console-toggle" aria-pressed="false">性能实测</button>
+              <button id="btn-fullscreen" type="button" class="console-toggle">全屏观看</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold Stage A: Interactive Lujiang Topographic & Hydrological Atlas -->
+    <section id="geography" class="editorial-section">
+      <div class="section-inner">
+        <h2 class="section-h2">北湖、中城、南山：一卷立体铺展的潜川版图</h2>
+        <p class="body-prose">庐江古称潜川，襟江带湖，山水格局得天独厚。北境衔接八百里巢湖浩渺烟波，中部平原沃野滋养千年古城，西南与东南群山叠翠，串起温泉、茶谷与千年矾都。点击下方版图坐标，探访每一处山水肌理。</p>
+
+        <div class="atlas-grid">
+          <div class="atlas-map-frame">
+            <svg class="atlas-svg" viewBox="0 0 600 400" role="img" aria-label="合肥庐江山水地理交互示意图">
+              <defs>
+                <linearGradient id="chaohuWater" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c6d6dc" />
+                  <stop offset="100%" stop-color="#dde4e2" />
+                </linearGradient>
+              </defs>
+
+              <!-- Northern Chaohu Lake Shoreline -->
+              <path d="M 16 20 L 584 20 L 584 108 Q 470 128 365 96 T 155 112 Q 72 122 16 94 Z" fill="url(#chaohuWater)" />
+              <text x="448" y="62" fill="#3a525c" font-size="14" font-weight="600">八百里巢湖南岸</text>
+
+              <!-- Baishitian River & Huangpihu Wetland -->
+              <path d="M 185 112 Q 210 175 255 215 T 310 265" fill="none" stroke="#8aa8b2" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="412" cy="188" rx="52" ry="26" fill="#cad8d8" />
+
+              <!-- Southern Mountain Contour Ridges (Dabie / Lunan Range) -->
+              <path d="M 48 250 Q 118 205 190 252 T 345 275" fill="none" stroke="rgba(20,28,26,0.18)" stroke-width="1.5" />
+              <path d="M 75 318 Q 175 268 282 320 T 520 315" fill="none" stroke="rgba(20,28,26,0.22)" stroke-width="1.5" />
+              <path d="M 140 356 Q 280 320 438 358" fill="none" stroke="rgba(20,28,26,0.16)" stroke-width="1.5" />
+
+              <!-- Lunan Sichuan-Tibet Scenic Route Dashed Curve -->
+              <path d="M 122 256 C 180 312, 290 345, 430 332" fill="none" stroke="#b83a28" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.65" />
+
+              <!-- Active Focus Pulse Ring -->
+              <circle id="map-focus-ring" class="map-pulse-ring" cx="412" cy="188" r="14" fill="none" stroke="#b83a28" stroke-width="2" />
+
+              <!-- 6 Interactive Lujiang Landmark Nodes -->
+              <g class="map-node-btn is-selected" data-landmark="chaohu" data-cx="412" data-cy="188" tabindex="0" role="button" aria-label="查看巢湖南岸与黄陂湖湿地">
+                <circle class="map-node-dot" cx="412" cy="188" r="6.5" />
+                <text class="map-node-label" x="425" y="193">黄陂湖与白石天河</text>
+              </g>
+
+              <g class="map-node-btn" data-landmark="yefu" data-cx="372" data-cy="236" tabindex="0" role="button" aria-label="查看冶父山国家森林公园">
+                <circle class="map-node-dot" cx="372" cy="236" r="6.5" />
+                <text class="map-node-label" x="385" y="241">冶父山铸剑池</text>
+              </g>
+
+              <g class="map-node-btn" data-landmark="zhouyu" data-cx="286" data-cy="228" tabindex="0" role="button" aria-label="查看周瑜故里与潜川古城">
+                <circle class="map-node-dot" cx="286" cy="228" r="6.5" />
+                <text class="map-node-label" x="210" y="216">潜川城·周瑜故里</text>
+              </g>
+
+              <g class="map-node-btn" data-landmark="tangchi" data-cx="148" data-cy="214" tabindex="0" role="button" aria-label="查看汤池温泉度假区">
+                <circle class="map-node-dot" cx="148" cy="214" r="6.5" />
+                <text class="map-node-label" x="72" y="202">汤池温泉</text>
+              </g>
+
+              <g class="map-node-btn" data-landmark="changchong" data-cx="126" data-cy="264" tabindex="0" role="button" aria-label="查看十里长冲与云里安凹">
+                <circle class="map-node-dot" cx="126" cy="264" r="6.5" />
+                <text class="map-node-label" x="44" y="286">十里长冲·云里安凹</text>
+              </g>
+
+              <g class="map-node-btn" data-landmark="fanshan" data-cx="432" data-cy="332" tabindex="0" role="button" aria-label="查看矾山千年矾都与庐南川藏线">
+                <circle class="map-node-dot" cx="432" cy="332" r="6.5" />
+                <text class="map-node-label" x="355" y="356">矾山八大窑·庐南川藏线</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="atlas-detail" aria-live="polite">
+            <h3 id="landmark-title" class="sub-h3">北境湖光：巢湖南岸与黄陂湖湿地</h3>
+            <p id="landmark-coords" class="meta-line">31°34′N · 117°28′E</p>
+            <p id="landmark-desc" class="body-prose">庐江坐拥巢湖南岸绵长湖岸线，白石天河蜿蜒入湖。县域中东部的黄陂湖湿地近四百平方公里，秋冬万鸟翔集，所产黄陂湖大闸蟹青壳白肚、膏满黄肥。</p>
+            <p id="landmark-highlights" class="meta-line">白石天河入湖口 · 黄陂湖候鸟湿地 · 湖鲜渔火</p>
+            <button id="btn-jump-chapter" type="button" class="primary-action-btn" data-target-chapter="0">在宣传片中观看「潜川破晓」</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold Stage B: Interactive Tea & Hot Spring Sensory Workbench -->
+    <section id="craft" class="editorial-section is-tinted">
+      <div class="section-inner">
+        <div class="workbench-header">
+          <div>
+            <h2 class="section-h2">一盏白云春毫，一池汉代温汤</h2>
+            <p class="body-prose">高山云雾与大地热脉，赐予庐江一冷一暖两重疗愈。拨动水温与地热深度滑块，观察茶芽舒展与古泉矿脉的实时变化。</p>
+          </div>
+
+          <div class="segmented-switch" role="radiogroup" aria-label="切换茶泉体验模式">
+            <label class="segmented-option">
+              <input type="radio" name="craft-mode" value="tea" checked />
+              <span>白云春毫冲泡</span>
+            </label>
+            <label class="segmented-option">
+              <input type="radio" name="craft-mode" value="spring" />
+              <span>汤池地热泉脉</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="workbench-layout">
+          <canvas id="craft-canvas" class="craft-canvas-stage" aria-label="茶汤冲泡与温泉地质实时模拟画布"></canvas>
+
+          <div>
+            <div id="panel-tea" class="workbench-controls">
+              <h3 class="sub-h3">国家地理标志名茶：庐江白云春毫</h3>
+              <p class="body-prose">采自十里长冲、夹山蕻与二姑尖清明前后的单芽初展鲜叶。成茶白毫披覆、形若雀舌，入杯后芽尖直立悬停，上下沉浮如春笋破土。</p>
+              <div class="slider-row">
+                <div class="slider-label-bar">
+                  <label for="tea-temp-slider">山泉冲泡水温</label>
+                  <span id="tea-temp-readout">82°C</span>
+                </div>
+                <input id="tea-temp-slider" class="craft-range" type="range" min="75" max="95" value="82" />
+              </div>
+              <p id="tea-sensory-note" class="body-prose">黄金水温：银针芽尖在杯中直立沉浮，汤色嫩绿清亮，高山板栗香与兰花香交融。</p>
+            </div>
+
+            <div id="panel-spring" class="workbench-controls" hidden>
+              <h3 class="sub-h3">华东千年古泉：汤池天然地热涌泉</h3>
+              <p class="body-prose">大别山余脉深部断裂带导引大气降水深入花岗岩热储层，经漫长岁月矿化加温，在汤池自涌出露，造就冬日松林雪落温汤的奇景。</p>
+              <div class="slider-row">
+                <div class="slider-label-bar">
+                  <label for="spring-depth-slider">断裂带热储勘探深度</label>
+                  <span id="spring-temp-readout">地下 1450 米 · 57.4°C</span>
+                </div>
+                <input id="spring-depth-slider" class="craft-range" type="range" min="300" max="1800" step="50" value="1450" />
+              </div>
+              <p id="spring-mineral-note" class="body-prose">汉汤主储热层：偏硅酸、锶、氟离子充分溶滤，泉水沿断裂带自涌出露达 63.2°C。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold Stage C: Editorial Heritage & Culinary Memories -->
+    <section id="heritage" class="editorial-section">
+      <div class="section-inner">
+        <h2 class="section-h2">铁骨、琴心与人间至味：刻进庐江人骨子里的乡愁</h2>
+        <p class="body-prose">一座城的迷人之处，不只在远山大湖，更在街头巷尾延续百年的手艺与烟火。从清光绪年间的油糖点心到三国故里的袅袅琴音，皆是潜川独有的印记。</p>
+
+        <div class="heritage-list">
+          <article class="heritage-row">
+            <h3 class="sub-h3">庐江小红头，顶心一点朱砂红</h3>
+            <div>
+              <p class="body-prose">创制于清光绪八年的省级非遗名点油糖烧卖。形若铜钱、色泽金黄，内裹冰糖桂花猪油细馅，入口酥松无渣；出笼后在顶端轻点一抹朱红，是几代庐江人过年团圆不可或缺的彩头。</p>
+              <p id="xiaohongtou-status" class="meta-line" style="margin-top: 0.5rem;">点击右侧点心体验传统点红礼俗。</p>
+            </div>
+            <div class="heritage-visual-slot">
+              <svg width="88" height="72" viewBox="0 0 88 72" aria-hidden="true">
+                <ellipse cx="44" cy="46" rx="28" ry="18" fill="#e6b464" />
+                <path d="M 22 40 Q 28 20 44 20 Q 60 20 66 40 Q 56 50 44 50 Q 32 50 22 40 Z" fill="#f2c97d" stroke="#c99342" stroke-width="1.4" />
+                <circle id="xiaohongtou-cinnabar-dot" cx="44" cy="27" r="5.5" fill="#b83a28" style="transform-origin: 44px 27px;" />
+              </svg>
+              <button id="btn-dot-cinnabar" type="button" class="primary-action-btn">点朱砂讨彩头</button>
+            </div>
+          </article>
+
+          <article class="heritage-row">
+            <h3 class="sub-h3">曲有误周郎顾，冶父铸剑气如虹</h3>
+            <p class="body-prose">既容得下欧冶子开山炼剑的烈火刚毅，也养得出周公瑾精通音律的儒雅风流。一刚一柔之间，铸就了庐江人内敛坚韧而又风雅温和的性情。</p>
+            <div class="heritage-visual-slot">
+              <svg id="heritage-guqin-lines" width="110" height="44" viewBox="0 0 110 44" aria-hidden="true" style="transform-origin: center;">
+                <line x1="6" y1="8" x2="104" y2="8" stroke="#141c1a" stroke-width="1.2" opacity="0.65" />
+                <line x1="6" y1="15" x2="104" y2="15" stroke="#141c1a" stroke-width="1.2" opacity="0.75" />
+                <line x1="6" y1="22" x2="104" y2="22" stroke="#b83a28" stroke-width="1.5" />
+                <line x1="6" y1="29" x2="104" y2="29" stroke="#141c1a" stroke-width="1.2" opacity="0.75" />
+                <line x1="6" y1="36" x2="104" y2="36" stroke="#141c1a" stroke-width="1.2" opacity="0.65" />
+              </svg>
+              <button id="btn-pluck-guqin" type="button" class="primary-action-btn">试听潜川泛音</button>
+            </div>
+          </article>
+
+          <article class="heritage-row">
+            <h3 class="sub-h3">黄陂湖秋蟹肥，米饺百花菜慰风尘</h3>
+            <p class="body-prose">秋风起时剥开膏黄饱满的黄陂湖大闸蟹，清晨街头咬开外脆里嫩的庐江米饺，再佐一碟清爽回甘的山野百花菜，一日三餐皆是江淮水土的慷慨馈赠。</p>
+            <div class="heritage-visual-slot">
+              <span class="meta-line">四季风味 · 潜川食单</span>
+            </div>
+          </article>
+
+          <article class="heritage-row">
+            <h3 class="sub-h3">矾山八大红窑，庐南川藏线上的新生</h3>
+            <p class="body-prose">近一千四百年的明矾采炼岁月，在群山间留下高耸的红砖竖窑与结晶池。如今沿着竹海蜿蜒的庐南川藏线驶入矾花源，昔日工业遗存已与青山绿水温柔相拥。</p>
+            <div class="heritage-visual-slot">
+              <span class="meta-line">国家工业遗产</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">潜川·庐江 · 天地灵秀地，自在慢庐江</span>
+      <span>北望巢湖千帆过，南寻汤池一梦温 · 中国 · 安徽合肥 · 庐江</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/promo-app.js"></script>
+</body>
+</html>
